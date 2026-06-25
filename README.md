@@ -1,37 +1,49 @@
-# Physics Simulators
+# ห้องรวมสื่อการสอนฟิสิกส์
 
 คลังสื่อจำลองฟิสิกส์แบบ HTML สำหรับใช้สอนในห้องเรียน เปิดได้บน iPad, iPhone, คอมพิวเตอร์ และ GitHub Pages
 
-## ไฟล์ที่มีตอนนี้
+## ลิงก์ใช้งาน
 
-- `index.html` - หน้าเมนูรวมสื่อ
+```text
+https://kallaya598-bit.github.io/physics-simulators/
+```
+
+## ไฟล์สำคัญ
+
+- `index.html` - หน้าเมนูห้องรวมสื่อการสอนฟิสิกส์
 - `galvanometer-meter-simulator.html` - สื่อเรื่องแกลวานอมิเตอร์ แอมมิเตอร์ และโวลต์มิเตอร์
+- `chapters/` - โฟลเดอร์จัดหมวดตามบทเรียน
 
-## วิธีใช้บนเครื่อง
+## หมวดบทเรียน
 
-เปิดไฟล์ `index.html` หรือ `galvanometer-meter-simulator.html` ด้วยเบราว์เซอร์ได้เลย
+- `01-measurement-vectors` - การวัดและเวกเตอร์
+- `02-mechanics` - กลศาสตร์
+- `03-equilibrium-machines` - สมดุลและเครื่องกล
+- `04-fluids` - ของไหล
+- `05-heat-gas` - ความร้อนและแก๊ส
+- `06-waves-sound` - คลื่นและเสียง
+- `07-light-optics` - แสงและทัศนศาสตร์
+- `08-dc-electricity` - ไฟฟ้ากระแสตรง
+- `09-magnetism-ac` - แม่เหล็กและไฟฟ้ากระแสสลับ
+- `10-modern-physics` - ฟิสิกส์ยุคใหม่
 
-## วิธีใช้กับ GitHub Pages
+## วิธีเพิ่มสื่อใหม่
 
-1. สร้าง repo ใหม่ชื่อ `physics-simulators`
-2. อัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ขึ้น GitHub
-3. ไปที่ Settings > Pages
-4. เลือก Deploy from a branch
-5. เลือก branch `main` และ folder `/root`
-6. เปิดลิงก์ประมาณนี้
+1. สร้างสื่อเป็นไฟล์ `.html`
+2. ตั้งชื่อไฟล์เป็นอังกฤษสั้น ๆ เช่น `dc-circuit-simulator.html`
+3. อัปโหลดไฟล์เข้า repo นี้ จะวางที่ root หรือในโฟลเดอร์บทเรียนก็ได้
+4. แก้ `index.html` เพื่อเพิ่มการ์ดลิงก์ในบทที่เกี่ยวข้อง
+5. Commit changes
+6. รอ GitHub Pages อัปเดต แล้วเปิดจากหน้าเมนูได้เลย
 
-```text
-https://ชื่อผู้ใช้.github.io/physics-simulators/
+## ตัวอย่างลิงก์สื่อ
+
+```html
+<a class="media-link" href="ชื่อไฟล์.html">ชื่อสื่อ <span>เปิด</span></a>
 ```
 
-## แนวทางเพิ่มสื่อใหม่
+ถ้าวางในโฟลเดอร์บทเรียน ให้ใส่ path เช่น
 
-เพิ่มไฟล์ HTML ใหม่ เช่น
-
-```text
-dc-circuit-simulator.html
-optics-lens-simulator.html
-wave-sound-simulator.html
+```html
+<a class="media-link" href="chapters/08-dc-electricity/dc-circuit-simulator.html">วงจรไฟฟ้ากระแสตรง <span>เปิด</span></a>
 ```
-
-แล้วเพิ่มลิงก์ใน `index.html`
