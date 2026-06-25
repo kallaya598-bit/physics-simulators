@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physics Simulators | สื่อจำลองฟิสิกส์</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#1565c0;
+      --blue2:#1976d2;
+      --bluel:#e3f2fd;
+      --green:#2e7d32;
+      --ink:#102033;
+      --muted:#51687f;
+      --line:#d7e5f4;
+      --surface:#ffffff;
+      --soft:#f5f9fe;
+      --shadow:0 18px 42px rgba(21,101,192,.14);
+      --radius:8px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:'Sarabun',system-ui,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 16% 8%, rgba(25,118,210,.16), transparent 28%),
+        linear-gradient(180deg,#f8fbff 0%,#edf6ff 52%,#f9fbff 100%);
+    }
+    .app{
+      width:min(1080px,100%);
+      margin:0 auto;
+      padding:18px 14px 36px;
+    }
+    .hero{
+      background:linear-gradient(135deg,var(--blue),#0f4f9c);
+      color:#fff;
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+      min-height:220px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      width:280px;
+      height:280px;
+      right:-92px;
+      bottom:-122px;
+      border:34px solid rgba(255,255,255,.13);
+      border-radius:50%;
+    }
+    h1{
+      margin:0;
+      font-size:2rem;
+      line-height:1.16;
+      letter-spacing:0;
+      text-wrap:balance;
+      position:relative;
+      z-index:1;
+    }
+    .hero p{
+      margin:12px 0 0;
+      max-width:66ch;
+      color:#edf7ff;
+      font-size:1.05rem;
+      line-height:1.72;
+      position:relative;
+      z-index:1;
+    }
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:18px;
+      position:relative;
+      z-index:1;
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      min-height:34px;
+      padding:6px 12px;
+      border-radius:999px;
+      background:#fff;
+      color:#0d3c76;
+      border:1px solid rgba(255,255,255,.82);
+      font-weight:800;
+      font-size:.92rem;
+    }
+    .section{
+      margin-top:14px;
+      background:rgba(255,255,255,.94);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:0 10px 28px rgba(21,101,192,.08);
+    }
+    .section h2{
+      margin:0 0 10px;
+      color:#103a6d;
+      font-size:1.28rem;
+      line-height:1.3;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:12px;
+    }
+    .card{
+      min-height:182px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:12px;
+      text-decoration:none;
+      color:inherit;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .card:hover{
+      transform:translateY(-2px);
+      border-color:#b8d5f2;
+      box-shadow:0 12px 26px rgba(21,101,192,.12);
+    }
+    .card b{
+      display:block;
+      color:#0c3e73;
+      font-size:1.18rem;
+      line-height:1.32;
+      margin-bottom:6px;
+    }
+    .card span{
+      display:block;
+      color:#415a72;
+      line-height:1.58;
+    }
+    .btn{
+      align-self:flex-start;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:44px;
+      border-radius:var(--radius);
+      padding:8px 13px;
+      background:var(--blue);
+      color:#fff;
+      font-weight:800;
+    }
+    .coming{
+      opacity:.72;
+      background:var(--soft);
+    }
+    .coming .btn{
+      background:#dbe8f6;
+      color:#31506d;
+    }
+    .note{
+      margin:0;
+      color:#38536e;
+      line-height:1.72;
+    }
+    @media (max-width:560px){
+      .app{padding:12px 10px 28px}
+      .hero,.section{padding:14px}
+      h1{font-size:1.48rem}
+      .hero p{font-size:.98rem}
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <h1>Physics Simulators</h1>
+        <p>คลังสื่อจำลองฟิสิกส์แบบไฟล์ HTML เปิดบน iPad, iPhone, คอมพิวเตอร์ หรือ GitHub Pages ได้ง่าย เหมาะสำหรับใช้สอนในห้องเรียนและให้นักเรียนทดลองเอง</p>
+      </div>
+      <div class="tags">
+        <span class="tag">เปิดได้บน iPad</span>
+        <span class="tag">ไฟล์เดียวต่อบท</span>
+        <span class="tag">ค่อยเพิ่มสื่อใหม่ได้</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>สื่อพร้อมใช้</h2>
+      <div class="grid">
+        <a class="card" href="galvanometer-meter-simulator.html">
+          <div>
+            <b>แกลวานอมิเตอร์ แอมมิเตอร์ และโวลต์มิเตอร์</b>
+            <span>เรียนหลักการด้วยภาพก่อนเข้าสูตร เห็นเข็มมิเตอร์ ทางเดินกระแส และวิธีต่อเครื่องวัดให้ถูกต้อง</span>
+          </div>
+          <span class="btn">เปิดสื่อ</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>เตรียมเพิ่มในอนาคต</h2>
+      <div class="grid">
+        <div class="card coming">
+          <div>
+            <b>วงจรไฟฟ้ากระแสตรง</b>
+            <span>จำลองอนุกรม ขนาน กฎของโอห์ม และกำลังไฟฟ้า</span>
+          </div>
+          <span class="btn">รอเพิ่ม</span>
+        </div>
+        <div class="card coming">
+          <div>
+            <b>เลนส์และกระจก</b>
+            <span>เลื่อนวัตถุ ดูภาพจริง ภาพเสมือน และกำลังขยาย</span>
+          </div>
+          <span class="btn">รอเพิ่ม</span>
+        </div>
+        <div class="card coming">
+          <div>
+            <b>คลื่นและเสียง</b>
+            <span>เห็นความถี่ ความยาวคลื่น เฟส และการแทรกสอด</span>
+          </div>
+          <span class="btn">รอเพิ่ม</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="note">เมื่อนำขึ้น GitHub Pages แล้ว ส่งลิงก์หน้าเมนูนี้ให้นักเรียนได้เลย จากนั้นทุกบทเรียนจะอยู่รวมกันในที่เดียว</p>
+    </section>
+  </main>
+</body>
+</html>
