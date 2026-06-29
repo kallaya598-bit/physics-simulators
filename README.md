@@ -12,6 +12,7 @@ https://kallaya598-bit.github.io/physics-simulators/
 
 - `index.html` - หน้าเมนูห้องรวมสื่อการสอนฟิสิกส์
 - `galvanometer-meter-simulator.html` - สื่อเรื่องแกลวานอมิเตอร์ แอมมิเตอร์ และโวลต์มิเตอร์
+- `chapters/08-dc-electricity/meter-3d/index.html` - แบบจำลอง 3D เครื่องวัดไฟฟ้ากระแส
 - `chapters/` - โฟลเดอร์จัดหมวดตามบทเรียน
 
 ## หมวดบทเรียน
@@ -47,3 +48,7 @@ https://kallaya598-bit.github.io/physics-simulators/
 ```html
 <a class="media-link" href="chapters/08-dc-electricity/dc-circuit-simulator.html">วงจรไฟฟ้ากระแสตรง <span>เปิด</span></a>
 ```
+
+## สื่อที่เพิ่มล่าสุด
+
+- แบบจำลอง 3D เครื่องวัดไฟฟ้ากระแส: `chapters/08-dc-electricity/meter-3d/index.html`
